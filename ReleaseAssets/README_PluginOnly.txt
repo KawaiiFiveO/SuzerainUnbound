@@ -9,7 +9,12 @@ Instructions:
 Drop the whole SuzerainUnbound folder directly into your existing Suzerain/BepInEx/plugins folder.
 
 Asset mods:
-The SuzerainUnbound/AssetMods folder is where asset mods go. See the readme inside it for details. The loader is off by default.
+Place asset mods in BepInEx/plugins/SuzerainUnbound/AssetMods. See the readme inside it for details. The loader is off by default.
+
+SUZERAIN BUILD 215 - PLEASE READ:
+BepInEx cannot download the Unity base libraries for this version of Suzerain. To fix this, open Suzerain/BepInEx/config/BepInEx.cfg and edit UnityBaseLibrariesSource under [IL2CPP] to:
+  UnityBaseLibrariesSource = https://unity.bepinex.dev/libraries/6000.3.26.zip
+If BepInEx.cfg does not exist, launch the game to create it, then close the game.
 
 UPGRADING FROM v1.7.1 OR EARLIER - PLEASE READ:
 As of v1.8.0, DLLs are located in BepInEx/plugins/SuzerainUnbound. If an older install exists, delete these from BepInEx/plugins (NOT from the new SuzerainUnbound folder):

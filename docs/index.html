@@ -57,6 +57,7 @@
     html.dark .patch-status.on  { color: #6DB878; border-color: #6DB878; }
     html.dark .patch-status.off { color: #D96B6B; border-color: #D96B6B; }
     html.dark .compat-val.good  { color: #6DB878; }
+    html.dark .compat-val.warn  { color: #D9B85C; }
     html.dark .compat-val.bad   { color: #D96B6B; }
     html.dark .callout.warn .callout-label { color: #D96B6B; }
     html.dark .callout.note .callout-label { color: #6DB878; }
@@ -549,6 +550,7 @@
     }
     .compat-val { font-weight: 700; }
     .compat-val.bad { color: var(--red-seal); }
+    .compat-val.warn { color: #8A6410; }
     .compat-val.good { color: var(--green-seal); }
 
     /* ── BUTTON LINK ─────────────────────────────────────────────── */
@@ -634,7 +636,7 @@
     <div class="banner-eyebrow">Quality-of-Life Mod for Suzerain</div>
     <img src="logo.png" alt="Suzerain Unbound" class="banner-logo">
     <div class="banner-subtitle">The Suzerain experience, refined.</div>
-    <div class="banner-version">Release v1.8.0</div>
+    <div class="banner-version">Release v1.9.0-beta.1</div>
   </div>
 </header>
 
@@ -660,7 +662,7 @@
   <!-- PATCHES ─────────────────────────────────────────────────────── -->
   <section class="doc-section" id="patches">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Included Patches</h2>
     </div>
     <p>Each patch can be individually enabled or disabled in the configuration file.</p>
@@ -781,7 +783,7 @@
   <!-- INSTALLATION ────────────────────────────────────────────────── -->
   <section class="doc-section" id="installation">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Installation</h2>
     </div>
     <div class="callout note">
@@ -832,7 +834,7 @@
   <!-- UNINSTALL ───────────────────────────────────────────────────── -->
   <section class="doc-section" id="uninstall">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Uninstalling</h2>
     </div>
     <p>To <strong>temporarily disable</strong> BepInEx without uninstalling, rename the <code>BepInEx</code> folder to something else (e.g. <code>zBepInEx</code>). The mod loader will not run until you rename it back.</p>
@@ -868,7 +870,7 @@ winhttp.dll</pre>
         <p>If the game itself was updated, delete the <code>BepInEx/interop</code> folder before launching the game again.</p>
         <div class="callout warn">
           <div class="callout-label">⚠ Version Requirement</div>
-          <p>This plugin requires <strong>BepInEx 6.0 (IL2CPP) Bleeding Edge</strong>, tested on build #785. It will <strong>not</strong> work on BepInEx 5.x. If you do not have existing mods and do not want to install BepInEx manually, use the "With Modloader" bundle instead — it includes everything pre-configured.</p>
+          <p>This plugin requires <strong>BepInEx 6.0 (IL2CPP) Bleeding Edge</strong>, tested on build #793. It will <strong>not</strong> work on BepInEx 5.x. If you do not have existing mods and do not want to install BepInEx manually, use the "With Modloader" bundle instead — it includes everything pre-configured.</p>
         </div>
         <p>The correct BepInEx builds are available from the official build server. Make sure to download the <strong>Unity IL2CPP</strong> build for your operating system (e.g. <code>BepInEx-Unity.IL2CPP-win-x64</code>).</p>
         <a class="btn-link" href="https://builds.bepinex.dev/projects/bepinex_be" target="_blank">BepInEx Bleeding Edge Builds →</a>
@@ -895,7 +897,7 @@ winhttp.dll</pre>
         <h3>Prerequisites</h3>
         <ul style="padding-left: 22px; line-height: 2.1; margin-bottom: 4px;">
           <li><strong>Suzerain</strong> must be installed.</li>
-          <li><strong>BepInEx 6.0 (IL2CPP) Bleeding Edge</strong> must be installed in the game directory (tested on build #785). Standard BepInEx 5.x will not work.</li>
+          <li><strong>BepInEx 6.0 (IL2CPP) Bleeding Edge</strong> must be installed in the game directory (tested on build #793). Standard BepInEx 5.x will not work.</li>
           <li>Launch the game <strong>at least once</strong> with BepInEx active to generate the <code>BepInEx/interop</code> assemblies. If a game update occurs, delete this folder to regenerate them, then re-link in the project.</li>
         </ul>
         <a class="btn-link" href="https://builds.bepinex.dev/projects/bepinex_be" target="_blank">BepInEx Bleeding Edge Builds →</a>
@@ -930,10 +932,14 @@ winhttp.dll</pre>
   <!-- KNOWN ISSUES ────────────────────────────────────────────────── -->
   <section class="doc-section" id="issues">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Known Issues</h2>
     </div>
     <ul class="issues-list">
+      <li>
+        <strong>Update (12/3): The Neutral Lens</strong>
+        The Neutral Lens DLC is now supported, but has not been extensively tested. As of Suzerain Unbound v1.9.0-beta.1, all patches should remain fully functional on Sordland and Rizia campaigns.
+      </li>
       <li>
         <strong>Fix Camera Edge Pan</strong>
         The <code>stopAtEdge</code> mode has only been confirmed to work on Windows. Mac users may still benefit from it for focus-loss cases (Alt-Tab, window switching), but behavior with multi-monitor hover has not been tested.
@@ -953,25 +959,29 @@ winhttp.dll</pre>
   <!-- COMPATIBILITY ───────────────────────────────────────────────── -->
   <section class="doc-section" id="compatibility">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Compatibility</h2>
     </div>
     <div class="compat-block">
       <div class="compat-row">
         <span class="compat-key">Suzerain Unbound version</span>
-        <span class="compat-val">v1.8.0</span>
+        <span class="compat-val">v1.9.0-beta.1</span>
       </div>
       <div class="compat-row">
         <span class="compat-key">BepInEx required</span>
-        <span class="compat-val">6.0 IL2CPP Bleeding Edge (build #785)</span>
+        <span class="compat-val">6.0 IL2CPP Bleeding Edge (build #793)</span>
       </div>
       <div class="compat-row">
         <span class="compat-key">Tested with Suzerain</span>
-        <span class="compat-val">3.1.0 (Windows) — Build 175</span>
+        <span class="compat-val">4.0.0 (Windows) — Build 215</span>
       </div>
       <div class="compat-row">
         <span class="compat-key">Rizia DLC</span>
         <span class="compat-val good">Compatible, optional</span>
+      </div>
+      <div class="compat-row">
+        <span class="compat-key">The Neutral Lens DLC</span>
+        <span class="compat-val warn">Supported, optional — in beta</span>
       </div>
       <div class="compat-row">
         <span class="compat-key">MelonLoader mods</span>
@@ -987,7 +997,7 @@ winhttp.dll</pre>
   <!-- DISCLAIMER ──────────────────────────────────────────────────── -->
   <section class="doc-section" id="disclaimer">
     <div class="section-header">
-      <span class="section-sigil">§</span>
+      <span class="section-sigil">➤</span>
       <h2>Disclaimer &amp; License</h2>
     </div>
     <div class="callout warn">

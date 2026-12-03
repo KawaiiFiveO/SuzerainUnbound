@@ -2,7 +2,7 @@
 # Suzerain Unbound - Automated Release Build
 # ==========================================
 
-$version = "1.8.0"
+$version = "1.9.0-beta.1"
 $modName = "SuzerainUnbound"
 
 # Paths
@@ -20,6 +20,12 @@ $configFile = "com.onehalf.suzerainunbound.cfg"
 # Compress-Archive drops empty directories, so the readme is what makes the empty
 # AssetMods folder survive zipping.
 $assetModsReadme = "README_Asset_Mods.txt"
+
+# Suzerain build 215 runs on Unity 6000.3.27, which the BepInEx server has no base
+# libraries for, so a fresh install fails on first launch with a 404. Point BepInEx at
+# the closest version it does have. Set this to "" to go back to the BepInEx default once
+# https://unity.bepinex.dev/libraries/6000.3.27.zip exists.
+$unityLibsUrl = "https://unity.bepinex.dev/libraries/6000.3.26.zip"
 
 Write-Host "Starting build process for v$version..." -ForegroundColor Cyan
 
@@ -93,6 +99,11 @@ New-Item -ItemType Directory -Path "$bundleModDir\AssetMods" -Force | Out-Null
 Copy-Item $dllFiles -Destination $bundleModDir
 Copy-Item "$assetsDir\$assetModsReadme" -Destination "$bundleModDir\AssetMods"
 Copy-Item "$assetsDir\$configFile" -Destination $configPath
+
+# BepInEx fills in the rest of its config file with defaults on first launch
+if ($unityLibsUrl) {
+    Set-Content "$configPath\BepInEx.cfg" -Value "[IL2CPP]", "", "UnityBaseLibrariesSource = $unityLibsUrl" -Encoding ASCII
+}
 
 # Read the README, replace the {{VERSION}} tag, and write it
 (Get-Content "$assetsDir\README_WithModloader.txt") -replace "\{\{VERSION\}\}", $version | Set-Content "$bundleDir\README.txt" -Encoding UTF8

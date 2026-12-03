@@ -133,15 +133,17 @@ You can submit a [feature request](https://github.com/KawaiiFiveO/SuzerainUnboun
 
 ### Known Issues
 
+**Update (12/3): The Neutral Lens DLC** is now supported, but has not been extensively tested. As of Suzerain Unbound v1.9.0-beta.1, all patches should remain fully functional on Sordland and Rizia campaigns. 
+
 **Fix Camera Edge Pan:** The `stopAtEdge` mode has only been confirmed to work on Windows. Mac users may still benefit from it for focus-loss cases (Alt-Tab, window switching), but behavior with multi-monitor hover has not been tested.
 
 **Downloading Unity Base Libraries:** On the first launch of a new installation, BepInEx must download the Unity base libraries before it can launch. This download may fail if you are using a VPN, so disable your VPN if BepInEx is unable to download the libraries. 
 
 ### Compatibility
 
-Latest release of Suzerain Unbound: v1.8.0
+Latest release of Suzerain Unbound: v1.9.0-beta.1
 
-Tested with Suzerain version 3.1.0 (Windows) Build: 175, and WILL break if there is a major game update. Submit an [issue report](https://github.com/KawaiiFiveO/SuzerainUnbound/issues) if a patch is broken AND you are using the correct version of Suzerain Unbound. Include the log files in your report.
+Tested with Suzerain version 4.0.0 (Windows) Build: 215, and WILL break if there is a major game update. Submit an [issue report](https://github.com/KawaiiFiveO/SuzerainUnbound/issues) if a patch is broken AND you are using the correct version of Suzerain Unbound. Include the log files in your report.
 
 If the latest release is outdated, you will have to wait for Suzerain Unbound to be updated. In the meantime, you must disable or uninstall BepInEx entirely to play vanilla Suzerain.
 
