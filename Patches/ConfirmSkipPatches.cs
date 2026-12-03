@@ -19,7 +19,7 @@ namespace SuzerainUnbound
     //   +0x38 = "No"  button label,  +0x40 = No action  (b__N_0, present only on two-button panels)
     //   +0x48 = "Yes" button label,  +0x50 = Yes action (the confirm we invoke)
     // The YES action is ALWAYS the one at +0x50: that is _..._b__N_1 on the two-button panels
-    // (Decisions, WarProduction) and _..._b__N_0 on the single-action panels (everything else --
+    // (Decisions, WarProduction, Assignments) and _..._b__N_0 on the single-action panels (everything else --
     // those still render a No button, but only wire a callback for Yes).
     //
     // System/destructive confirmations (exit, quit, back-to-menu, load-checkpoint) are only
@@ -42,18 +42,19 @@ namespace SuzerainUnbound
         private static readonly Target[] Targets =
         {
             //                declaring type                method                          confirm lambda                          system? label
-            new Target(typeof(PagedDecisionPanel),          "OnFinish",                     "_OnFinish_b__48_1",                     false, "Decisions"),
+            new Target(typeof(PagedDecisionPanel),          "OnFinish",                     "_OnFinish_b__49_1",                     false, "Decisions"),
             new Target(typeof(WarProductionPanel),          "OnTrainButtonClick",           "_OnTrainButtonClick_b__93_1",           false, "WarProduction"),
             new Target(typeof(SkipProloguePanel),           "OnConfirmClick",               "_OnConfirmClick_b__24_0",               false, "SkipPrologue"),
             new Target(typeof(TemplateArchetypeSlot),       "OnSelectArchetypeButtonClick", "_OnSelectArchetypeButtonClick_b__17_0", false, "Archetype"),
             new Target(typeof(CharacterCustomizationPanel), "OnFinish",                     "_OnFinish_b__33_0",                     false, "Customization"),
             new Target(typeof(LoadArchetypePanel),          "OnConfirmSaveFileSelection",   "_OnConfirmSaveFileSelection_b__21_0",   false, "LoadArchetype"),
             new Target(typeof(OneTimeDecreesPanel),         "OnFinishButtonClick",          "_OnFinishButtonClick_b__37_0",          false, "OneTimeDecrees"),
+            new Target(typeof(AssignmentPanel),             "OnFinish",                     "_OnFinish_b__38_1",                     false, "Assignments"),
 
             // --- system / destructive: only skipped when SkipSystem is enabled ---
-            new Target(typeof(OptionsPage),                 "OnApplyClick",                 "_OnApplyClick_b__41_1",                 true,  "ApplySettings"),
+            new Target(typeof(OptionsPage),                 "OnApplyClick",                 "_OnApplyClick_b__42_1",                 true,  "ApplySettings"),
             new Target(typeof(EscapeMenuPanel),             "OnMainMenuClick",              "_OnMainMenuClick_b__72_0",              true,  "BackToMainMenu"),
-            new Target(typeof(MainMenuPanel),               "OnExitClick",                  "_OnExitClick_b__87_0",                  true,  "ExitGame (MainMenu)"),   // lambda on <>c
+            new Target(typeof(MainMenuPanel),               "OnExitClick",                  "_OnExitClick_b__93_0",                  true,  "ExitGame (MainMenu)"),   // lambda on <>c
             new Target(typeof(EscapeMenuPanel),             "OnExitClick",                  "_OnExitClick_b__75_0",                  true,  "ExitGame (EscapeMenu)"), // lambda on <>c
             new Target(typeof(EscapeMenuPanel),             "OnLoadLastCheckpointClick",    "_OnLoadLastCheckpointClick_b__62_0",    true,  "LoadLastCheckpoint"),
         };

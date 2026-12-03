@@ -3,11 +3,14 @@ using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace SuzerainUnbound;
 
 internal static class TextHookController
 {
+    // Set while ConversationHandler.OnConversationLine is running. See TextHookPatch.cs.
+    internal static bool _processingLine = false;
     internal static bool _autoAdvancing = false;
 
     private static readonly HttpClient _httpClient = new();
@@ -17,7 +20,26 @@ internal static class TextHookController
     private static bool _lunaErrorLogged = false;
     private static DateTime _lunaRetryAfter = DateTime.MinValue;
 
-    internal static void SendLine(string rawText)
+    internal static void HandleLine(DialogueLine line)
+    {
+        // Guard: skip key held (Dialogue Skip rapid-fire)
+        if (Plugin.EnableInstantText.Value && Keyboard.current != null
+            && Keyboard.current[InputHelper.ToInputKey(Plugin.SkipKey.Value)].isPressed)
+        {
+            return;
+        }
+
+        if (!Plugin.TextHookIncludePlayerLines.Value && line.IsPlayerLine) { return; }
+
+        string text = line.Text;
+        if (string.IsNullOrEmpty(text)) { return; }
+
+        // Lines arrive with story variables such as {BaseGameText.Name} still unfilled, and
+        // StripTags would delete those outright. This is the game's own formatter for them.
+        SendLine(StringExtensions.ToVariableFormatted(text));
+    }
+
+    private static void SendLine(string rawText)
     {
         string text = StripTags(rawText);
         if (string.IsNullOrEmpty(text) || text == _lastText) { return; }

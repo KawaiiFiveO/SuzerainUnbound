@@ -4,9 +4,9 @@ using System;
 
 namespace SuzerainUnbound;
 
-// StoreManager.UnlockAchievement is the single choke point for achievement unlocks:
-// the [LuaFunction] attribute means the dialogue database calls it directly as Lua, and
-// SequencerCommandUnlockSteamAchievement.Start() also routes into it.
+// StoreManager.UnlockAchievement is the single choke point for achievement unlocks: the story's
+// Lua (VeinsLuaManager.UnlockSteamAchievement), conditional achievements, and collection items
+// all route into it.
 // Vanilla gates the whole body behind isTorporModeOn, returning silently when it is off,
 // so we trigger the Steam achievement ourselves before the original runs.
 [HarmonyPatch(typeof(StoreManager), nameof(StoreManager.UnlockAchievement))]

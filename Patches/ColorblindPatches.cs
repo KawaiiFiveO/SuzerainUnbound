@@ -23,6 +23,7 @@ public static class ColorblindPatches
         harmony.PatchAll(typeof(ColorblindSituationPatch));
         harmony.PatchAll(typeof(ColorblindHUDTextStatPatch));
         harmony.PatchAll(typeof(ColorblindHUDStatPatch));
+        harmony.PatchAll(typeof(ColorblindHUDPortraitStatPatch));
     }
 }
 
@@ -46,8 +47,9 @@ class ColorblindSituationPatch
 
 // ─── HUD text stat (Unstable / Stable / Growing and similar text labels) ─────
 
-[HarmonyPatch(typeof(TemplateHUDTextStat), "Setup", new[] { typeof(HUDTextStatData) })]
-[HarmonyPatch(typeof(TemplateHUDTextStat), "Setup", new System.Type[0])]
+// Both Setup overloads are inlined into their callers as of build 215, so hooking them does
+// nothing. They all still call SetLocalizableTexts, which is what applies the color.
+[HarmonyPatch(typeof(TemplateHUDTextStat), "SetLocalizableTexts")]
 class ColorblindHUDTextStatPatch
 {
     static readonly PropertyInfo _statValueText = AccessTools.Property(typeof(TemplateHUDTextStat), "statValueText");
@@ -114,6 +116,24 @@ class ColorblindHUDStatPatch
             text = text.Remove(start, end - start + 1);
         }
         return text.Replace("</color>", "").Replace("</Color>", "");
+    }
+}
+
+// ─── HUD portrait stat (thermometer beside the portrait in The Neutral Lens) ───
+
+// Setup(HUDPortraitStatData) is inlined, but every path still calls the parameterless Setup.
+// The fill color is picked from these three fields while it runs, so swap them beforehand.
+[HarmonyPatch(typeof(TemplateHUDPortraitStat), "Setup", new System.Type[0])]
+class ColorblindHUDPortraitStatPatch
+{
+    static void Prefix(TemplateHUDPortraitStat __instance)
+    {
+        ColorblindPalette palette = Plugin.ColorblindMode.Value;
+        if (palette == ColorblindPalette.vanilla) { return; }
+
+        __instance.positiveColor = ColorblindColors.Get(ColorLevel.Good,    palette);
+        __instance.zeroColor     = ColorblindColors.Get(ColorLevel.Neutral, palette);
+        __instance.negativeColor = ColorblindColors.Get(ColorLevel.Bad,     palette);
     }
 }
 

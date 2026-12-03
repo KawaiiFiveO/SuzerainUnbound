@@ -23,10 +23,13 @@ public class ReadAllController : MonoBehaviour
         if (_notificationTimer <= 0) { return; }
         if (_notificationStyle == null)
         {
-            _notificationStyle = new GUIStyle(GUI.skin.box) { fontSize = 14, alignment = TextAnchor.MiddleLeft };
+            // GUIStyle's copy constructor is stripped from build 215, so GUI.skin.box can't be
+            // cloned. Draw the default box and put a label with its own style on top instead.
+            _notificationStyle = new GUIStyle() { fontSize = 14, alignment = TextAnchor.MiddleLeft };
             _notificationStyle.normal.textColor = Color.white;
         }
-        GUI.Box(new Rect(Screen.width - 400, 20, 380, 32), _notification, _notificationStyle);
+        GUI.Box(new Rect(Screen.width - 400, 20, 380, 32), "");
+        GUI.Label(new Rect(Screen.width - 392, 20, 364, 32), _notification, _notificationStyle);
     }
 
     void Update()
@@ -41,24 +44,20 @@ public class ReadAllController : MonoBehaviour
             int count = 0;
             if (gfm != null)
             {
-                unsafe
+                var activeReports = GameFlow.AvailableReports;
+                if (activeReports != null)
                 {
-                    nint listPtr = *(nint*)(gfm.Pointer + 0x78);
-                    if (listPtr != 0)
+                    // ReadReport removes the report from this list, so iterate over a copy.
+                    var snapshot = new System.Collections.Generic.List<ReportData>();
+                    for (int i = 0; i < activeReports.Count; i++)
                     {
-                        var activeReports = new Il2CppSystem.Collections.Generic.List<ReportData>(listPtr);
-                        var snapshot = new System.Collections.Generic.List<ReportData>();
-                        for (int i = 0; i < activeReports.Count; i++)
-                        {
-                            snapshot.Add(activeReports[i]);
-                        }
-                        foreach (var report in snapshot)
-                        {
-                            report.IsDone = true;
-                            activeReports.Remove(report);
-                            journalPanel?.AddReportToJournalReportPage(report);
-                            count++;
-                        }
+                        snapshot.Add(activeReports[i]);
+                    }
+                    foreach (var report in snapshot)
+                    {
+                        GameFlow.ReadReport(report);
+                        journalPanel?.AddReportToJournalReportPage(report);
+                        count++;
                     }
                 }
             }
@@ -73,6 +72,13 @@ public class ReadAllController : MonoBehaviour
 
         if (Keyboard.current[InputHelper.ToInputKey(Plugin.ReadAllArticlesKey.Value)].wasPressedThisFrame)
         {
+            var newsPanel = FindObjectOfType<NewsPanel>();
+            if (newsPanel != null && !newsPanel.IsNewsEnabled)
+            {
+                ShowNotification("Read All Reports: This story has no news articles.");
+                return;
+            }
+
             var news = EntityDataManager.NewsData;
             if (news != null)
             {
@@ -81,22 +87,10 @@ public class ReadAllController : MonoBehaviour
                 int count = 0;
                 foreach (var article in news)
                 {
-                    if (!article.IsRead && article.IsEnabled)
+                    if (!article.IsRead && article.IsEnabled && article.NewsProperties?.TurnNo == currentTurn)
                     {
-                        bool isCurrentTurn = false;
-                        unsafe
-                        {
-                            nint subObjPtr = *(nint*)(article.Pointer + 0x38);
-                            if (subObjPtr != 0)
-                            {
-                                isCurrentTurn = *(int*)(subObjPtr + 0x10) == currentTurn;
-                            }
-                        }
-                        if (isCurrentTurn)
-                        {
-                            article.IsRead = true;
-                            count++;
-                        }
+                        article.IsRead = true;
+                        count++;
                     }
                 }
                 for (int i = 0; i < count; i++)
@@ -105,7 +99,7 @@ public class ReadAllController : MonoBehaviour
                 }
                 ShowNotification($"Read All Reports: Marked {count} news article(s) as read.");
                 Plugin.Log.LogInfo($"[ReadAllReports] Marked {count} news article(s) as read.");
-                FindObjectOfType<NewsPanel>()?.Setup();
+                newsPanel?.Setup();
             }
         }
     }

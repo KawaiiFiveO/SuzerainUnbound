@@ -5,12 +5,12 @@ namespace SuzerainUnbound;
 [HarmonyPatch(typeof(PersistenceManager), nameof(PersistenceManager.IsStoryPackFinishedOnceBefore))]
 public class FakeCampaignCompletionPatch
 {
-    static void Postfix(StoryPackData storyPackData, ref bool __result)
+    static void Postfix(StoryPackDetails storyPackData, ref bool __result)
     {
         if (storyPackData != null)
         {
             // The base game (Sordland) is always owned. DLCs are owned if IsPurchased or IsPlayable is true.
-            bool isOwned = storyPackData.IsSordland || storyPackData.IsPurchased || storyPackData.IsPlayable;
+            bool isOwned = storyPackData.IsSordland || StoryPackStore.IsPurchased(storyPackData) || StoryPackStore.IsPlayable(storyPackData);
 
             if (!isOwned)
             {

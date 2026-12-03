@@ -248,6 +248,8 @@ public class Plugin : BasePlugin
             {
                 harmony.PatchAll(typeof(TextHookPatch));
                 harmony.PatchAll(typeof(TextHookAutoAdvancePatch));
+                harmony.PatchAll(typeof(TextHookNarrationPatch));
+                harmony.PatchAll(typeof(TextHookPrologueEpiloguePatch));
                 Log.LogInfo($"[CONFIG] Text Hook patches applied. Mode: {EnableTextHook.Value}");
             }
             catch

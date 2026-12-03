@@ -44,6 +44,14 @@
       <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\Il2Cppmscorlib.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Suzerain.Data">
+      <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\Suzerain.Data.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Suzerain.Runtime">
+      <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\Suzerain.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.InputSystem">
       <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\Unity.InputSystem.dll</HintPath>
       <Private>False</Private>
@@ -78,6 +86,10 @@
     </Reference>
     <Reference Include="UnityEngine.UIModule">
       <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VeinsRuntime">
+      <HintPath>F:\SteamLibrary\steamapps\common\Suzerain\BepInEx\interop\VeinsRuntime.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
